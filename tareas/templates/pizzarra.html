@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizarra de Tareas</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+    <h1>Pizarra de Trabajos Pendientes</h1>
+
+    <div class="navegacion">
+        <a href="{% url 'historial_completadas' %}" class="enlace-nav">Ver Completadas</a>
+    </div>
+
+    <div class="formulario-contenedor">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="campo-grupo">
+                <label for="titulo">Tarea / Título:</label>
+                <input type="text" id="titulo" name="titulo" required placeholder="Ej: Estudiar POO">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="contenido">Descripción:</label>
+                <textarea id="contenido" name="contenido" rows="4" placeholder="Detalles de la tarea..."></textarea>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="color">Color del Post-it:</label>
+                <select id="color" name="color">
+                    <option value="#fff3cd">🟡 Amarillo</option>
+                    <option value="#ffd6e0">🩷 Rosa</option>
+                    <option value="#d1f5e0">🟢 Verde</option>
+                    <option value="#d0e8ff">🔵 Azul</option>
+                    <option value="#e8d5f5">🟣 Lavanda</option>
+                    <option value="#ffe5cc">🍑 Durazno</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-guardar">Pegar en la Pizarra</button>
+        </form>
+    </div>
+
+    <div class="pizarra-contenedor">
+        {% for nota in postits %}
+            <div class="post-it" style="--bg-color: {{ nota.color }};">
+                <div>
+                    <h3>{{ nota.titulo }}</h3>
+                    <p>{{ nota.contenido }}</p>
+                </div>
+
+                <div>
+                    <div class="post-it-acciones">
+                        <a href="{% url 'editar_tarea' nota.id %}" class="btn-editar" title="Editar">✏️ Editar</a>
+                        <a href="{% url 'completar_tarea' nota.id %}" class="btn-completar" title="Completar">✓ Listo</a>
+                        <a href="{% url 'eliminar_tarea' nota.id %}"
+                           class="btn-eliminar"
+                           title="Eliminar"
+                           onclick="return confirm('¿Eliminar este Post-it?');">
+                           Borrar
+                        </a>
+                    </div>
+                    <div class="fecha">{{ nota.creado_el|date:"d M, Y" }}</div>
+                </div>
+            </div>
+        {% empty %}
+            <p style="text-align: center; grid-column: 1 / -1; color: #b0a0c8; font-size: 18px;">
+                ¡No hay tareas pendientes! Todo al día.
+            </p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

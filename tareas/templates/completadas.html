@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tareas Completadas</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+    <h1>Historial de Completadas</h1>
+
+    <div class="navegacion">
+        <a href="{% url 'pizarra' %}" class="enlace-nav">Volver a la Pizarra</a>
+    </div>
+
+    <ul class="lista-completadas">
+        {% for nota in postits %}
+            <li class="item-completado">
+                <a href="{% url 'detalle_completada' nota.id %}">
+                    {{ nota.titulo }}
+                    <small style="float:right; color:#a090b8;">{{ nota.creado_el|date:"d M, Y" }}</small>
+                </a>
+            </li>
+        {% empty %}
+            <p style="text-align:center; color:#b0a0c8; font-size:17px;">
+                Aún no hay tareas completadas.
+            </p>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

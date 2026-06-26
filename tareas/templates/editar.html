@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tarea</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+    <h1>Editar Post-it</h1>
+
+    <div class="navegacion">
+        <a href="{% url 'pizarra' %}" class="enlace-nav">Volver a la Pizarra</a>
+    </div>
+
+    <div class="formulario-contenedor">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="campo-grupo">
+                <label for="titulo">Tarea / Título:</label>
+                <input type="text" id="titulo" name="titulo" value="{{ tarea.titulo }}" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="contenido">Descripción:</label>
+                <textarea id="contenido" name="contenido" rows="5">{{ tarea.contenido }}</textarea>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="color">Color del Post-it:</label>
+                <select id="color" name="color">
+                    <option value="#fff3cd" {% if tarea.color == '#fff3cd' %}selected{% endif %}>🟡 Amarillo</option>
+                    <option value="#ffd6e0" {% if tarea.color == '#ffd6e0' %}selected{% endif %}>🩷 Rosa</option>
+                    <option value="#d1f5e0" {% if tarea.color == '#d1f5e0' %}selected{% endif %}>🟢 Verde</option>
+                    <option value="#d0e8ff" {% if tarea.color == '#d0e8ff' %}selected{% endif %}>🔵 Azul</option>
+                    <option value="#e8d5f5" {% if tarea.color == '#e8d5f5' %}selected{% endif %}>🟣 Lavanda </option>
+                    <option value="#ffe5cc" {% if tarea.color == '#ffe5cc' %}selected{% endif %}>🍑 Durazno</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-guardar">Guardar Cambios</button>
+        </form>
+    </div>
+
+</body>
+</html>

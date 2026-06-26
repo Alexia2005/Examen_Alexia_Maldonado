@@ -1,0 +1,290 @@
+/* ==========================================
+   CONFIGURACIÓN GENERAL - TEMA PASTEL
+   ========================================== */
+body {
+    background-color: #f9f0ff; /* Fondo lavanda muy claro */
+    color: #4a3f5c;            /* Texto morado oscuro suave */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #9b72cf;            /* Morado pastel para el título */
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   NAVEGACIÓN
+   ========================================== */
+.navegacion {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.enlace-nav {
+    color: #9b72cf;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    border: 2px solid #c8a8e9;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    background-color: #f3e8ff;
+}
+
+.enlace-nav:hover {
+    background-color: #9b72cf;
+    color: #fff;
+    border-color: #9b72cf;
+}
+
+/* ==========================================
+   FORMULARIO (AÑADIR NOTAS)
+   ========================================== */
+.formulario-contenedor {
+    background-color: #ffffff;
+    max-width: 500px;
+    margin: 0 auto 30px auto;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(155, 114, 207, 0.15);
+    border: 1px solid #e8d5f5;
+}
+
+.campo-grupo {
+    margin-bottom: 15px;
+}
+
+.campo-grupo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #7b5ea7;
+}
+
+.campo-grupo input[type="text"],
+.campo-grupo textarea,
+.campo-grupo select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #d8b4fe;
+    background-color: #fdf8ff;
+    color: #4a3f5c;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.campo-grupo input[type="text"]:focus,
+.campo-grupo textarea:focus,
+.campo-grupo select:focus {
+    outline: none;
+    border-color: #9b72cf;
+}
+
+.btn-guardar {
+    background-color: #9b72cf;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-guardar:hover {
+    background-color: #7b5ea7;
+}
+
+/* ==========================================
+   CUADRÍCULA DE POST-ITS
+   ========================================== */
+.pizarra-contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+    padding: 20px;
+}
+
+/* ==========================================
+   ESTILO DE CADA POST-IT
+   ========================================== */
+.post-it {
+    background-color: var(--bg-color, #fff3cd);
+    color: #4a3f5c;
+    padding: 20px;
+    min-height: 220px;
+    border-radius: 14px;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.10);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: rotate(-1deg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-top: 5px solid rgba(255,255,255,0.6);
+}
+
+.post-it:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.post-it:hover {
+    transform: scale(1.04) rotate(0deg);
+    box-shadow: 6px 8px 20px rgba(0, 0, 0, 0.14);
+    z-index: 10;
+}
+
+.post-it h3 {
+    margin-top: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding-bottom: 6px;
+    color: #4a3f5c;
+    font-size: 16px;
+}
+
+.post-it p {
+    flex-grow: 1;
+    white-space: pre-wrap;
+    font-size: 14px;
+    color: #5c4f6e;
+}
+
+.post-it .fecha {
+    font-size: 11px;
+    color: #9e8fb2;
+    text-align: right;
+    margin-top: 5px;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN EN EL POST-IT
+   ========================================== */
+.post-it-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    gap: 4px;
+}
+
+.btn-editar {
+    display: inline-block;
+    background-color: #a8d8ea; /* Azul pastel */
+    color: #1a5276;
+    text-decoration: none;
+    text-align: center;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-editar:hover {
+    background-color: #7ec8e3;
+}
+
+.btn-completar {
+    display: inline-block;
+    background-color: #b5ead7; /* Verde menta pastel */
+    color: #1a5c3a;
+    text-decoration: none;
+    text-align: center;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-completar:hover {
+    background-color: #85d4b0;
+}
+
+.btn-eliminar {
+    display: inline-block;
+    background-color: #ffb3ba; /* Rojo pastel */
+    color: #7b2230;
+    text-decoration: none;
+    text-align: center;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-eliminar:hover {
+    background-color: #ff8fa3;
+}
+
+/* ==========================================
+   HISTORIAL DE COMPLETADAS
+   ========================================== */
+.lista-completadas {
+    max-width: 620px;
+    margin: 20px auto;
+    padding: 0;
+    list-style: none;
+}
+
+.item-completado {
+    background-color: #ffffff;
+    margin-bottom: 10px;
+    border-left: 5px solid #b5ead7;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(155, 114, 207, 0.10);
+    transition: background 0.2s;
+}
+
+.item-completado a {
+    display: block;
+    padding: 15px;
+    color: #4a3f5c;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.item-completado:hover {
+    background-color: #f3e8ff;
+}
+
+/* ==========================================
+   PANTALLA DE DETALLE
+   ========================================== */
+.detalle-caja {
+    background-color: #ffffff;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(155, 114, 207, 0.15);
+    border: 1px solid #e8d5f5;
+}
+
+.detalle-caja h2 {
+    color: #9b72cf;
+    border-bottom: 1px solid #e8d5f5;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.detalle-caja p {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: #5c4f6e;
+}
+
+.info-bloque {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #a090b8;
+}

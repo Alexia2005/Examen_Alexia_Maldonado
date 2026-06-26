@@ -1,0 +1,34 @@
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+
+    initial = True
+
+    dependencies = [
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='PostIt',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('titulo', models.CharField(max_length=100)),
+                ('contenido', models.TextField(blank=True)),
+                ('color', models.CharField(
+                    choices=[
+                        ('#ffd6e0', 'Rosa Pastel'),
+                        ('#fff3cd', 'Amarillo Pastel'),
+                        ('#d1f5e0', 'Verde Pastel'),
+                        ('#d0e8ff', 'Azul Pastel'),
+                        ('#e8d5f5', 'Lavanda Pastel'),
+                        ('#ffe5cc', 'Durazno Pastel'),
+                    ],
+                    default='#fff3cd',
+                    max_length=7,
+                )),
+                ('creado_el', models.DateTimeField(auto_now_add=True)),
+                ('completada', models.BooleanField(default=False)),
+            ],
+        ),
+    ]
