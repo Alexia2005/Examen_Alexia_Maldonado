@@ -10,14 +10,13 @@
 
     <h1>Detalle de Tarea</h1>
 
-    <div class="navegacion">
-        <a href="{% url 'historial_completadas' %}" class="enlace-nav">Volver al Historial</a>
-    </div>
+    {% include '_barra_usuario.html' %}
 
     <div class="detalle-caja">
         <h2>{{ tarea.titulo }}</h2>
         <p>{{ tarea.contenido }}</p>
         <div class="info-bloque">
+            <p>👤 Asignada a: {{ tarea.asignado_a.username }}</p>
             <p>📅 Creada el: {{ tarea.creado_el|date:"d M, Y - H:i" }}</p>
             <p>Estado: <strong>Completada</strong></p>
         </div>

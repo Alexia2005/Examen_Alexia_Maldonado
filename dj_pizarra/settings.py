@@ -70,3 +70,13 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
+
+# ==========================================
+# AUTENTICACIÓN / LOGIN
+# ==========================================
+# A dónde se redirige si el usuario no tiene sesión (cookie) activa
+LOGIN_URL = 'login'
+# A dónde se redirige después de un login exitoso
+LOGIN_REDIRECT_URL = 'pizarra'
+# A dónde se redirige después de hacer logout
+LOGOUT_REDIRECT_URL = 'login'

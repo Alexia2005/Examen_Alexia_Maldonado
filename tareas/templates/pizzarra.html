@@ -10,10 +10,9 @@
 
     <h1>Pizarra de Trabajos Pendientes</h1>
 
-    <div class="navegacion">
-        <a href="{% url 'historial_completadas' %}" class="enlace-nav">Ver Completadas</a>
-    </div>
+    {% include '_barra_usuario.html' %}
 
+    {% if user.is_superuser %}
     <div class="formulario-contenedor">
         <form method="POST">
             {% csrf_token %}
@@ -21,6 +20,16 @@
             <div class="campo-grupo">
                 <label for="titulo">Tarea / Título:</label>
                 <input type="text" id="titulo" name="titulo" required placeholder="Ej: Estudiar POO">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="usuario_asignado">Asignar a:</label>
+                <select name="usuario_asignado" id="usuario_asignado" required>
+                    <option value="">-- Selecciona un usuario --</option>
+                    {% for u in usuarios %}
+                        <option value="{{ u.id }}">{{ u.username }}</option>
+                    {% endfor %}
+                </select>
             </div>
 
             <div class="campo-grupo">
@@ -43,6 +52,7 @@
             <button type="submit" class="btn-guardar">Pegar en la Pizarra</button>
         </form>
     </div>
+    {% endif %}
 
     <div class="pizarra-contenedor">
         {% for nota in postits %}
@@ -50,18 +60,23 @@
                 <div>
                     <h3>{{ nota.titulo }}</h3>
                     <p>{{ nota.contenido }}</p>
+                    <p class="post-it-asignado">👤 Para: <strong>{{ nota.asignado_a.username }}</strong></p>
                 </div>
 
                 <div>
                     <div class="post-it-acciones">
-                        <a href="{% url 'editar_tarea' nota.id %}" class="btn-editar" title="Editar">✏️ Editar</a>
+                        {% if user.is_superuser %}
+                            <a href="{% url 'editar_tarea' nota.id %}" class="btn-editar" title="Editar">✏️ Editar</a>
+                        {% endif %}
                         <a href="{% url 'completar_tarea' nota.id %}" class="btn-completar" title="Completar">✓ Listo</a>
+                        {% if user.is_superuser %}
                         <a href="{% url 'eliminar_tarea' nota.id %}"
                            class="btn-eliminar"
                            title="Eliminar"
                            onclick="return confirm('¿Eliminar este Post-it?');">
                            Borrar
                         </a>
+                        {% endif %}
                     </div>
                     <div class="fecha">{{ nota.creado_el|date:"d M, Y" }}</div>
                 </div>

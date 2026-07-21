@@ -42,6 +42,94 @@ h1 {
 }
 
 /* ==========================================
+   BARRA DE USUARIO (Saludo / Historial / Logout)
+   ========================================== */
+.barra-usuario {
+    max-width: 700px;
+    margin: 0 auto 25px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background-color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(155, 114, 207, 0.12);
+    border: 1px solid #e8d5f5;
+}
+
+.saludo-usuario {
+    color: #7b5ea7;
+    font-size: 15px;
+}
+
+.barra-usuario-enlaces {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.barra-usuario .enlace-nav {
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+.enlace-logout {
+    background-color: #ffb3ba !important;
+    border-color: #ff8fa3 !important;
+    color: #7b2230 !important;
+}
+
+.enlace-logout:hover {
+    background-color: #ff8fa3 !important;
+    color: #fff !important;
+}
+
+/* ==========================================
+   PANTALLA DE LOGIN
+   ========================================== */
+.login-contenedor {
+    background-color: #ffffff;
+    max-width: 380px;
+    margin: 30px auto;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(155, 114, 207, 0.15);
+    border: 1px solid #e8d5f5;
+}
+
+.mensaje-error {
+    background-color: #ffe0e3;
+    color: #7b2230;
+    border: 1px solid #ffb3ba;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ==========================================
+   ASIGNACIÓN DE TAREAS (Roles Admin / Usuario)
+   ========================================== */
+.post-it-asignado {
+    font-size: 12px;
+    color: #7b5ea7;
+    font-style: italic;
+}
+
+.badge-rol {
+    background-color: #9b72cf;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* ==========================================
    FORMULARIO (AÑADIR NOTAS)
    ========================================== */
 .formulario-contenedor {
@@ -66,6 +154,7 @@ h1 {
 }
 
 .campo-grupo input[type="text"],
+.campo-grupo input[type="password"],
 .campo-grupo textarea,
 .campo-grupo select {
     width: 100%;
@@ -80,6 +169,7 @@ h1 {
 }
 
 .campo-grupo input[type="text"]:focus,
+.campo-grupo input[type="password"]:focus,
 .campo-grupo textarea:focus,
 .campo-grupo select:focus {
     outline: none;

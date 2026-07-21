@@ -10,9 +10,7 @@
 
     <h1>Editar Post-it</h1>
 
-    <div class="navegacion">
-        <a href="{% url 'pizarra' %}" class="enlace-nav">Volver a la Pizarra</a>
-    </div>
+    {% include '_barra_usuario.html' %}
 
     <div class="formulario-contenedor">
         <form method="POST">
@@ -21,6 +19,17 @@
             <div class="campo-grupo">
                 <label for="titulo">Tarea / Título:</label>
                 <input type="text" id="titulo" name="titulo" value="{{ tarea.titulo }}" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="usuario_asignado">Reasignar a:</label>
+                <select id="usuario_asignado" name="usuario_asignado">
+                    {% for u in usuarios %}
+                        <option value="{{ u.id }}" {% if u.id == tarea.asignado_a.id %}selected{% endif %}>
+                            {{ u.username }}
+                        </option>
+                    {% endfor %}
+                </select>
             </div>
 
             <div class="campo-grupo">

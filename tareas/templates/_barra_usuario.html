@@ -1,0 +1,12 @@
+{% load static %}
+<div class="barra-usuario">
+    <span class="saludo-usuario">Hola, <strong>{{ user.username }}</strong>
+        {% if user.is_superuser %}<span class="badge-rol">Admin</span>{% endif %}
+    </span>
+
+    <div class="barra-usuario-enlaces">
+        <a href="{% url 'pizarra' %}" class="enlace-nav">Pizarra</a>
+        <a href="{% url 'historial_completadas' %}" class="enlace-nav">Historial de Notas</a>
+        <a href="{% url 'logout' %}" class="enlace-nav enlace-logout">Cerrar Sesión</a>
+    </div>
+</div>

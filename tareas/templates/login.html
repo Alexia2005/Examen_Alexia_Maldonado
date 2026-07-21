@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+    <h1>Pizarra de Tareas</h1>
+
+    <div class="login-contenedor">
+        <h2 style="text-align:center; color:#7b5ea7; margin-top:0;">Iniciar Sesión</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="mensaje-error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="campo-grupo">
+                <label for="usuario">Usuario:</label>
+                <input type="text" id="usuario" name="usuario" required autofocus placeholder="Tu usuario">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required placeholder="Tu contraseña">
+            </div>
+
+            <button type="submit" class="btn-guardar">Entrar</button>
+        </form>
+    </div>
+
+</body>
+</html>
